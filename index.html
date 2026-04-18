@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
   <meta charset="UTF-8">
-  <title>Letter Archive Game</title>
+  <title>Letter Interpretation Game</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
 <div id="game">
 
   <canvas id="linesCanvas"></canvas>
 
-  <!-- INTRO -->
   <div id="intro">
     <div id="introText"></div>
-    <button id="startBtn">Alusta uurimist</button>
+    <button id="startBtn">Alusta</button>
   </div>
 
-  <!-- GAME UI -->
   <div id="score">Score: 0</div>
   <div id="center"></div>
   <div id="optionsContainer"></div>
   <div id="info"></div>
+  <div id="endScreen">
+    <div id="finalText"></div>
+    <button id="restartBtn">Restart</button>
+  </div>
 
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>

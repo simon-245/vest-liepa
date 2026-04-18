@@ -1,31 +1,28 @@
 body {
   margin: 0;
-  font-family: Georgia, serif;
-  background: #121212;
-  color: #eee;
+  font-family: 'Inter', sans-serif;
+  background: #efe6d6; /* бумага */
+  color: #2b2b2b;
 }
 
 #game {
   position: relative;
   width: 100vw;
   height: 100vh;
-  overflow: hidden;
 }
 
-/* canvas */
+/* canvas линии */
 #linesCanvas {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
 
-/* intro */
+/* INTRO */
 #intro {
   position: absolute;
   inset: 0;
-  background: #121212;
+  background: #efe6d6;
 
   display: flex;
   flex-direction: column;
@@ -39,69 +36,114 @@ body {
 
 #introText {
   max-width: 700px;
-  line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
-#startBtn {
-  padding: 10px 20px;
+/* КНОПКА */
+button {
+  padding: 12px 24px;
+  border: none;
+  background: #5a3e2b;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-/* center text */
+button:hover {
+  background: #7a563c;
+}
+
+/* ЦЕНТРАЛЬНОЕ ПИСЬМО */
 #center {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 
-  background: #f5e6c8;
-  color: #222;
-  padding: 18px;
-  width: 320px;
-  border-radius: 10px;
-  z-index: 2;
+  background: #fffaf0;
+  border: 1px solid #d8cbb3;
+
+  padding: 25px;
+  width: 360px;
+
+  border-radius: 12px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.6;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
-/* options */
-#optionsContainer {
-  position: absolute;
-  inset: 0;
-}
-
-/* cards */
+/* ВАРИАНТЫ */
 .option {
   position: absolute;
   max-width: 260px;
 
-  background: #333;
-  color: white;
+  background: #ffffff;
+  border: 1px solid #d8cbb3;
 
-  padding: 12px;
+  padding: 14px;
   border-radius: 10px;
 
-  line-height: 1.4;
   cursor: pointer;
 
-  word-break: break-word;
+  font-size: 15px;
+  line-height: 1.5;
+
+  transition: 0.2s;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
 .option:hover {
-  background: #555;
+  background: #f3ede2;
+  transform: scale(1.03);
 }
 
-/* UI */
+/* SCORE */
 #score {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 5;
+  top: 15px;
+  left: 20px;
+
+  font-size: 14px;
+  opacity: 0.7;
 }
 
+/* INFO */
 #info {
   position: absolute;
-  bottom: 10px;
+  bottom: 20px;
   width: 100%;
   text-align: center;
-  z-index: 5;
+
+  font-style: italic;
+}
+
+/* END SCREEN */
+#endScreen {
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 230, 214, 0.95);
+
+  display: none;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  z-index: 20;
+}
+
+#finalText {
+  font-size: 22px;
+  margin-bottom: 20px;
+
+  font-family: 'Playfair Display', serif;
 }
