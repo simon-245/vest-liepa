@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #121212;
+  color: #eee;
+}
+
+#game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* canvas */
+#linesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* intro */
+#intro {
+  position: absolute;
+  inset: 0;
+  background: #121212;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 40px;
+  z-index: 10;
+}
+
+#introText {
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+#startBtn {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* center text */
+#center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: #f5e6c8;
+  color: #222;
+  padding: 18px;
+  width: 320px;
+  border-radius: 10px;
+  z-index: 2;
+}
+
+/* options */
+#optionsContainer {
+  position: absolute;
+  inset: 0;
+}
+
+/* cards */
+.option {
+  position: absolute;
+  max-width: 260px;
+
+  background: #333;
+  color: white;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  line-height: 1.4;
+  cursor: pointer;
+
+  word-break: break-word;
+}
+
+.option:hover {
+  background: #555;
+}
+
+/* UI */
+#score {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+}
+
+#info {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+}
