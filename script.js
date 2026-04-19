@@ -2,6 +2,12 @@ let score = 0;
 let current = "q1";
 let gameOver = false;
 
+const correctSound = new Audio("audio/correct.mp3");
+const wrongSound = new Audio("audio/wrong.mp3");
+
+correctSound.volume = 0.35;
+wrongSound.volume = 0.25;
+
 const center = document.getElementById("center");
 const container = document.getElementById("optionsContainer");
 const info = document.getElementById("info");
@@ -27,7 +33,7 @@ Aastatel 1867-1873 vahetasid tähtsad eesti kultuuritegelased Friedrich Reinhold
 
 Nad kõnelesid peamiselt kirjandusest, kultuurist ja isiklikust elust. Iga kord kui teine vastas millelegi, mida esimene oli eelmises kirjas sõnanud, oli neil vahel lihtsam kuid vahel mõtlemapanev vastus. 
 
-Sulle antakse ette jupp Kreutzwaldi või Koidula kirjast ja seejärel kolm võimalust, mida teine kirjanik võis siis oma kirjas vastata. Üks neist on õige, kuid vahel pole see nii lihtne...
+Sulle antakse ette jupp Koidula kirjast ja seejärel kolm võimalust, mida Kreutzwald võis siis oma kirjas vastata. Üks neist on õige, kuid vahel pole see nii lihtne...
 `;
 
 document.getElementById("introText").innerText = introText;
@@ -119,22 +125,52 @@ function selectOption(id) {
   if (gameOver) return;
 
   const node = dialogue[id];
+  const options = document.querySelectorAll(".option");
+
+  options.forEach(o => o.style.pointerEvents = "none");
+
+  let clicked = null;
+
+  options.forEach(opt => {
+    if (opt.innerText === node.text) {
+      clicked = opt;
+    }
+  });
 
   if (node.correct) {
     score += 10;
     info.innerText = "Hea tõlgendus!";
+    correctSound.currentTime = 0;
+    correctSound.play();
+    clicked.classList.add("correct");
   } else {
     score -= 5;
     info.innerText = "Ei sobi.";
+    wrongSound.currentTime = 0;
+    wrongSound.play();
+    clicked.classList.add("wrong");
+
+    options.forEach(opt => {
+      const text = opt.innerText;
+
+      const match = Object.values(dialogue)
+        .find(d => d.text === text);
+
+      if (match && match.correct) {
+        opt.classList.add("correct");
+      }
+    });
   }
 
   updateScore();
 
   if (node.next) {
     current = node.next;
-    setTimeout(() => renderNode(current), 500);
+
+    setTimeout(() => renderNode(current), 800);
+
   } else {
-    endGame();
+    setTimeout(endGame, 800);
   }
 }
 

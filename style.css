@@ -105,6 +105,16 @@ button:hover {
   transform: scale(1.03);
 }
 
+.option.correct {
+  border: 2px solid #2e7d32;
+  background: #f1f8f4;
+}
+
+.option.wrong {
+  border: 2px solid #c62828;
+  background: #fdeeee;
+}
+
 /* SCORE */
 #score {
   position: absolute;
