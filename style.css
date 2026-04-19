@@ -11,7 +11,6 @@ body {
   height: 100vh;
 }
 
-/* canvas линии */
 #linesCanvas {
   position: absolute;
   inset: 0;
@@ -41,7 +40,6 @@ body {
   line-height: 1.7;
 }
 
-/* КНОПКА */
 button {
   padding: 12px 24px;
   border: none;
@@ -57,7 +55,6 @@ button:hover {
   background: #7a563c;
 }
 
-/* ЦЕНТРАЛЬНОЕ ПИСЬМО */
 #center {
   position: absolute;
   top: 50%;
@@ -79,7 +76,6 @@ button:hover {
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
-/* ВАРИАНТЫ */
 .option {
   position: absolute;
   max-width: 260px;
